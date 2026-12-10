@@ -1,0 +1,40 @@
+#SPDX-License-Identifier: MIT-0
+---
+# tasks file for playbooks/roles/ban_krawl
+- name: Fail if krawl_ban_firewall_type is not set
+  ansible.builtin.assert:
+    that:
+      - krawl_ban_firewall_type is defined
+    fail_msg: set krawl_ban_firewall_type variable
+
+- name: get krawl classified ips from krawl instances
+  ansible.builtin.uri:
+    url: "{{ item }}/api/export-ips?categories={{ ban_krawl_categories | join(',') }}&fwtype=raw"
+    method: GET
+    return_content: true
+  register: krawl_api_response
+  loop: "{{ ban_krawl_urls }}"
+
+- name: set fact with krawl classified ips
+  ansible.builtin.set_fact:
+    krawl_classified_ips: "{{ krawl_api_response.results | map(attribute='content') | flatten | join ('\n') | split('\n') | unique }}"
+
+- name: Import ban ips task file
+  ansible.builtin.import_tasks:
+    file: "{{ krawl_ban_firewall_type }}.yml"
+
+- name: Notify about blocked ips via telegram
+  when:
+    - krawl_ban_result.results | selectattr('changed', 'equalto', true) | list | length > 0
+    - ban_krawl_telegram_token is defined
+    - ban_krawl_telegram_chat_id is defined
+  community.general.telegram:
+    token: "{{ ban_krawl_telegram_token }}"
+    api_args:
+      chat_id: "{{ ban_krawl_telegram_chat_id }}"
+      parse_mode: "markdown"
+      text: |
+        *Krawl attack detected from {{ item }} mitigated on {{ inventory_hostname }}*
+      disable_web_page_preview: true
+      disable_notification: false
+  loop: "{{ ban_krawl_urls }}"
