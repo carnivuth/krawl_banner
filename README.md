@@ -1,7 +1,7 @@
-ban_krawl_ips
+krawl_banner
 =========
 
-Ban Krawl IPs on targets by adding iptables
+Ban Ips detected from [krawl](https://github.com/BlessedRebuS/Krawl) instances
 
 Requirements
 ------------
@@ -15,28 +15,45 @@ Check the `defaults/main.yml` file for a list of variables that can be set for t
 
 ```yaml
 ---
-ban_krawl_ips_categories: # krawl categories to target for ban
-ban_krawl_ips_urls: # list of krawl instances to query to get attackers to ban
+krawl_banner_categories: # krawl categories to target for ban defaults to attacker and bad_crawler
+krawl_banner_urls: # list of krawl instances to query to get attackers to ban defaults to demo instance
 ```
 
-Dependencies
-------------
+To use the role export `krawl_banner_firewall_type` to specify which filrewall type to use for banning ips. Supported types are:
 
-None
+- `iptables`
+
+Each firewall type expose its default variables
 
 Example Playbook
 ----------------
-- ban all krawl attackers from demo instance
+
+- ban all attackers and bad_crawlers detected from demo instance and my selfhosted instance my.krawl.com
 
 ```yaml
 - hosts: servers
   roles:
-    - roles/ban_krawl_ips
+    - carnivuth.krawl_banner
   vars:
-    ban_krawl_ips_categories:
+    krawl_banner_firewall_type: iptables
+    krawl_banner_categories:
       - attacker
-    ban_krawl_ips_urls:
-      - http://demo.krawlme.com/das_dashboard/api/export-ips?categories={{ ban_krawl_ips_categories | join(',') }}&fwtype=raw
+      - bad_crawler
+    ban_krawl_urls:
+      - "https://demo.krawlme.com/das_dashboard"
+      - "https://my.krawl.com/my_dashboard"
+```
+
+- ban all attackers detected from demo instance
+
+```yaml
+- hosts: servers
+  roles:
+    - carnivuth.krawl_banner
+  vars:
+    krawl_banner_firewall_type: iptables
+    krawl_banner_categories:
+      - attacker
 ```
 
 License
