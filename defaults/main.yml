@@ -1,16 +1,15 @@
 #SPDX-License-Identifier: MIT-0
 ---
 # timeout for curl request to server, some krawl instances can have a lot of ips
-krawl_banner_timeout: 60
+krawl_banner_timeout: 30
 
 # krawl categories to ask to the server
 krawl_banner_categories:
   - attacker
-  - bad_crawler
 
 # krawl servers
 krawl_banner_urls:
   - "https://demo.krawlme.com/das_dashboard"
 
 # for iptables filter type, the chain where to put the iptables drop rules
-krawl_ban_iptables_chain: "INPUT"
+krawl_banner_iptables_chain: "INPUT"
