@@ -6,6 +6,12 @@
   # no_log: "{{ molecule_no_log }}"
   tasks:
     # Developer must implement.
+    - name: Destroy docker containers
+      community.docker.docker_container:
+        name: "{{ item.name }}"
+        image: "{{ item.image }}"
+        state: absent
+      loop: "{{ molecule_yml.platforms }}"
 
     # Mandatory configuration for Molecule to function.
 
@@ -22,3 +28,4 @@
         dest: "{{ molecule_instance_config }}"
         mode: "0600"
       when: server.changed | default(false) | bool  # noqa no-handler
+

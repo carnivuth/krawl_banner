@@ -15,6 +15,9 @@
         state: started
         command: sleep 1d
         log_driver: json-file
+        capabilities:
+          - NET_ADMIN
+          - NET_RAW
       register: result
       loop: "{{ molecule_yml.platforms }}"
 
@@ -41,6 +44,7 @@
                 hosts:
                   "{{ item.name }}":
                     ansible_connection: community.docker.docker
+                    krawl_banner_firewall_type: "{{ item.krawl_banner_firewall_type }}"
       ansible.builtin.set_fact:
         molecule_inventory: >
           {{ molecule_inventory | combine(inventory_partial_yaml | from_yaml, recursive=true) }}
