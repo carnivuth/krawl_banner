@@ -1,9 +1,9 @@
 - name: Block krawl classified ips
   become: true
   ansible.builtin.iptables:
-    chain: "{{ krawl_ban_iptables_chain }}"
+    chain: "{{ krawl_banner_iptables_chain }}"
     source: "{{ item }}"
     jump: DROP
     ip_version: "{{ 'ipv6' if item is ansible.utils.ipv6 else 'ipv4' }}"
-  register: krawl_ban_result
+  register: krawl_banner_result
   loop: "{{ krawl_classified_ips }}"
