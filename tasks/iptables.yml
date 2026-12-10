@@ -1,5 +1,4 @@
 - name: Block krawl classified ips
-  become: true
   ansible.builtin.iptables:
     chain: "{{ krawl_banner_iptables_chain }}"
     source: "{{ item }}"
