@@ -32,6 +32,7 @@ Example Playbook
 
 ```yaml
 - hosts: servers
+  become: true
   roles:
     - carnivuth.krawl_banner
   vars:
@@ -48,6 +49,7 @@ Example Playbook
 
 ```yaml
 - hosts: servers
+  become: true
   roles:
     - carnivuth.krawl_banner
   vars:
