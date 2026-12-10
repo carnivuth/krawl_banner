@@ -58,6 +58,21 @@ Example Playbook
       - attacker
 ```
 
+- ban all attackers detected from demo instance and get a telegram message
+
+```yaml
+- hosts: servers
+  become: true
+  roles:
+    - carnivuth.krawl_banner
+  vars:
+    krawl_banner_firewall_type: iptables
+    krawl_banner_telegram_token: my-token
+    krawl_banner_telegram_chat_id: my-chat-id
+    krawl_banner_categories:
+      - attacker
+```
+
 License
 -------
 
