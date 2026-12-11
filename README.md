@@ -40,7 +40,7 @@ Example Playbook
     krawl_banner_categories:
       - attacker
       - bad_crawler
-    ban_krawl_urls:
+    krawl_banner_urls:
       - "https://demo.krawlme.com/das_dashboard"
       - "https://my.krawl.com/my_dashboard"
 ```
