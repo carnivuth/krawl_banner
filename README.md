@@ -3,11 +3,6 @@ krawl_banner
 
 Ban Ips detected from [krawl](https://github.com/BlessedRebuS/Krawl) instances
 
-Requirements
-------------
-
-None
-
 Role Variables
 --------------
 
