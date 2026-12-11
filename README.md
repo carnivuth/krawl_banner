@@ -23,7 +23,7 @@ To use the role export `krawl_banner_firewall_type` to specify which filrewall t
 
 - `iptables`
 
-Each firewall type expose its default variables
+Each firewall type expose its default variables, check `defaults/main.yml` for reference
 
 Example Playbook
 ----------------
